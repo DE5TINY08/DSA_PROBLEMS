@@ -19,9 +19,8 @@ public:
             default :
             return 0;
         }
-        return 0;
     }
-    int romanToInt(string s) {
+    int romanToInt(const string& s) {
         int result=0;
         int current=0,previous=0;
         for(int i=s.size()-1;i>=0;i--){
