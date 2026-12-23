@@ -17,7 +17,7 @@ public:
     }
     int myAtoi(string s) {
         if(s.length() == 0) return 0;
-        long long result=0;
+        int result=0;
         int i=0;
         for(i=0;i<s.length();i++){
             if(s[i] !=' '){
@@ -39,6 +39,6 @@ public:
             }
             result = result*10 + curr;
         }
-        return (int)result*sign;
+        return result*sign;
     }
 };
