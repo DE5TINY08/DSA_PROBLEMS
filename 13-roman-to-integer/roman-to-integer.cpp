@@ -1,38 +1,32 @@
 class Solution {
 public:
-    int value(char c){
-        switch (c){
-            case 'I' :
-            return 1;
-            case 'V' :
-            return 5;
-            case 'X' :
-            return 10;
-            case 'L' :
-            return 50;
-            case 'C' :
-            return 100;
-            case 'D' :
-            return 500;
-            case 'M' :
-            return 1000;
-            default :
-            return 0;
+    static inline int32_t romanToInt(const char value) {
+        switch (value) {
+            case 'I': return 1;
+            case 'V': return 5;
+            case 'X': return 10;
+            case 'L': return 50;
+            case 'C': return 100;
+            case 'D': return 500;
+            case 'M': return 1000;
+            default:  return 0;
         }
     }
-    int romanToInt(const string& s) {
-        int result=0;
-        int current=0,previous=0;
-        for(int i=s.size()-1;i>=0;i--){
-            current = value(s[i]);
-            if(current>=previous){
-                result += current;
+
+    int32_t romanToInt(const std::string& str) {
+        int32_t result = 0;
+        int32_t prev = 0;
+
+        for (size_t i = 0; i < str.size(); ++i) {
+            int32_t value = romanToInt(str[i]);
+            if (i > 0 && prev < value) {
+                result += value - 2 * prev;
+            } else {
+                result += value;
             }
-            else{
-                result -= current;
-            }
-            previous = current;
+            prev = value;
         }
+
         return result;
     }
 };
