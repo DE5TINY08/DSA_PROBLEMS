@@ -34,14 +34,11 @@ public:
         for(i;i<s.length();i++){
             int curr = stringToInt(s[i]);
             if(curr == -1) break;
+            if (result > (INT_MAX - curr)/ 10 ) {
+                return (sign == 1) ? INT_MAX : INT_MIN;
+            }
             result = result*10 + curr;
-            if(result*sign<=INT_MIN){
-                    return INT_MIN;
-            }
-            if(result*sign>=INT_MAX){
-                    return INT_MAX;
-                }
-            }
+        }
         return (int)result*sign;
     }
 };
